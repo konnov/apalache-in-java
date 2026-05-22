@@ -64,5 +64,5 @@ The Java entry point also accepts the specification path as its first argument:
 
 ```sh
 java -cp "target/classes:target/apalache/apalache.jar" \
-  dev.apalache.demo.OperatorStatsDemo examples/Operators.tla
+  com.github.konnov.apalache.OperatorStatsDemo examples/Operators.tla
 ```

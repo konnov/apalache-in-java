@@ -1,4 +1,4 @@
-package dev.apalache.demo;
+package com.github.konnov.apalache;
 
 import at.forsyte.apalache.tla.lir.OperEx;
 import at.forsyte.apalache.tla.lir.TlaEx;

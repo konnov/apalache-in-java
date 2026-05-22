@@ -16,7 +16,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>25</maven.compiler.release>
     <jqwik.version>1.9.3</jqwik.version>
-    <demo.mainClass>dev.apalache.demo.OperatorStatsDemo</demo.mainClass>
+    <demo.mainClass>com.github.konnov.apalache.OperatorStatsDemo</demo.mainClass>
     <spec>examples/Operators.tla</spec>
 
     <apalache.release.url>https://github.com/apalache-mc/apalache/releases/latest/download/apalache.tgz</apalache.release.url>
