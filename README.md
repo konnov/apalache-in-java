@@ -37,6 +37,15 @@ and extracts `lib/apalache.jar` into `target/apalache/apalache.jar`.
 
 Use `mvn clean compile` when you want Maven to fetch the current latest Apalache release again.
 
+## Test
+
+```sh
+mvn test
+```
+
+The test suite includes a jqwik property that generates Apalache IR arithmetic expressions and checks that `(x + y) - y`
+evaluates back to `x`.
+
 ## Run
 
 Run the included sample:

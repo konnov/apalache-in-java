@@ -15,6 +15,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>25</maven.compiler.release>
+    <jqwik.version>1.9.3</jqwik.version>
     <demo.mainClass>dev.apalache.demo.OperatorStatsDemo</demo.mainClass>
     <spec>examples/Operators.tla</spec>
 
@@ -24,6 +25,15 @@
     <apalache.archive>${apalache.work.dir}/apalache.tgz</apalache.archive>
     <apalache.jar>${apalache.work.dir}/apalache.jar</apalache.jar>
   </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>net.jqwik</groupId>
+      <artifactId>jqwik</artifactId>
+      <version>${jqwik.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
 
   <build>
     <plugins>
@@ -70,14 +80,61 @@
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.1</version>
+        <executions>
+          <execution>
+            <id>build-test-classpath</id>
+            <phase>generate-test-sources</phase>
+            <goals>
+              <goal>build-classpath</goal>
+            </goals>
+            <configuration>
+              <includeScope>test</includeScope>
+              <outputProperty>test.dependency.classpath</outputProperty>
+              <pathSeparator>${path.separator}</pathSeparator>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
+        <executions>
+          <execution>
+            <id>default-compile</id>
+            <configuration>
+              <release>${maven.compiler.release}</release>
+              <compilerArgs>
+                <arg>-classpath</arg>
+                <arg>${project.build.outputDirectory}${path.separator}${apalache.jar}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <release>${maven.compiler.release}</release>
+              <compilerArgs>
+                <arg>-classpath</arg>
+                <arg>${project.build.testOutputDirectory}${path.separator}${project.build.outputDirectory}${path.separator}${apalache.jar}${path.separator}${test.dependency.classpath}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.3</version>
         <configuration>
-          <release>${maven.compiler.release}</release>
-          <compilerArgs>
-            <arg>-classpath</arg>
-            <arg>${project.build.outputDirectory}${path.separator}${apalache.jar}</arg>
-          </compilerArgs>
+          <useModulePath>false</useModulePath>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${apalache.jar}</additionalClasspathElement>
+          </additionalClasspathElements>
         </configuration>
       </plugin>
 
